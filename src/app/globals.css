@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap');
+@import "tailwindcss";
+
+:root {
+  --background: 40 20% 97%;
+  --foreground: 240 10% 5%;
+  --card: 0 0% 100%;
+  --card-foreground: 240 10% 5%;
+  --primary: 43 58% 55%;
+  --primary-foreground: 240 10% 5%;
+  --secondary: 240 5% 92%;
+  --secondary-foreground: 240 10% 5%;
+  --muted: 240 5% 92%;
+  --muted-foreground: 240 5% 40%;
+  --accent: 43 58% 55%;
+  --accent-foreground: 240 10% 5%;
+  --border: 240 5% 88%;
+  --input: 240 5% 88%;
+  --ring: 43 58% 55%;
+  --radius: 0.75rem;
+  --font-display: 'Cormorant Garamond', serif;
+}
+
+.dark {
+  --background: 240 15% 4%;
+  --foreground: 40 20% 95%;
+  --card: 240 12% 7%;
+  --card-foreground: 40 20% 95%;
+  --primary: 43 58% 55%;
+  --primary-foreground: 240 10% 5%;
+  --secondary: 240 10% 12%;
+  --secondary-foreground: 40 20% 95%;
+  --muted: 240 10% 12%;
+  --muted-foreground: 240 5% 60%;
+  --accent: 43 58% 55%;
+  --accent-foreground: 240 10% 5%;
+  --border: 240 10% 15%;
+  --input: 240 10% 15%;
+  --ring: 43 58% 55%;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+h1,h2,h3,h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.4); border-radius: 2px; }
+::selection { background: rgba(201,168,76,0.3); }
+
+.glass {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.glass-dark {
+  background: rgba(10,10,15,0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.glass-gold {
+  background: rgba(201,168,76,0.06);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(201,168,76,0.15);
+}
+.text-gold-gradient {
+  background: linear-gradient(135deg, #C9A84C 0%, #E4C67A 40%, #9A7A30 80%, #C9A84C 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.skeleton {
+  background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.12) 50%, rgba(255,255,255,0.04) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+.product-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  transition: all 0.5s ease;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.product-card:hover {
+  border-color: rgba(201,168,76,0.2);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+.glow-gold { box-shadow: 0 0 20px rgba(201,168,76,0.3), 0 0 60px rgba(201,168,76,0.1); }
+.glow-gold-hover:hover { box-shadow: 0 0 30px rgba(201,168,76,0.5), 0 0 80px rgba(201,168,76,0.2); }
+.font-display { font-family: var(--font-display); }
+.tracking-luxe { letter-spacing: 0.3em; }
+.bg-obsidian { background-color: #0A0A0F; }
+.bg-obsidian-light { background-color: #12121A; }
+.hide-scrollbar { scrollbar-width: none; }
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.writing-vertical { writing-mode: vertical-rl; text-orientation: mixed; }
+
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes marquee { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+@keyframes fadeIn { 0% { opacity: 0; transform: translateY(10px); } 100% { opacity: 1; transform: translateY(0); } }
+@keyframes pulseGlow { 0%,100% { box-shadow: 0 0 20px rgba(201,168,76,0.3); } 50% { box-shadow: 0 0 40px rgba(201,168,76,0.7); } }
